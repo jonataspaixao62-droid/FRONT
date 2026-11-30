@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Achados & Perdidos | Campus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="container">
+      <p class="marca">CAMPUS <span>•</span> COMUNIDADE</p>
+      <h1>Achados & Perdidos</h1>
+      <p class="subtitulo">Um ponto de encontro para objetos perdidos e encontrados.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="painel">
+      <div>
+        <h2>Mural de itens</h2>
+        <p class="muted">Consulte os registros ou cadastre um objeto.</p>
+      </div>
+      <button id="abrir-formulario" class="botao">+ Cadastrar item</button>
+    </section>
+
+    <section id="area-formulario" class="cartao oculto">
+      <h2 id="titulo-formulario">Cadastrar item</h2>
+      <form id="form-item">
+        <input type="hidden" id="item-id">
+        <label>Descrição do objeto
+          <input id="descricao" required maxlength="250" placeholder="Ex.: Garrafa térmica azul">
+        </label>
+        <div class="duas-colunas">
+          <label>Categoria
+            <select id="categoria" required></select>
+          </label>
+          <label>Local
+            <select id="local" required></select>
+          </label>
+        </div>
+        <div class="duas-colunas">
+          <label>Data da ocorrência
+            <input id="data-ocorrencia" type="date" required>
+          </label>
+          <label>Situação
+            <select id="status">
+              <option value="encontrado">Encontrado</option>
+              <option value="perdido">Perdido</option>
+            </select>
+          </label>
+        </div>
+        <div class="acoes">
+          <button class="botao" type="submit">Salvar</button>
+          <button class="botao secundario" type="button" id="cancelar-formulario">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="filtros">
+      <label>Filtrar por situação
+        <select id="filtro-status">
+          <option value="">Todas</option>
+          <option value="encontrado">Encontrado</option>
+          <option value="perdido">Perdido</option>
+          <option value="devolvido">Devolvido</option>
+        </select>
+      </label>
+      <label>Filtrar por categoria
+        <select id="filtro-categoria"><option value="">Todas</option></select>
+      </label>
+    </section>
+
+    <section id="lista-itens" class="grade" aria-live="polite"></section>
+    <p id="mensagem" class="mensagem" role="status"></p>
+  </main>
+
+  <footer><div class="container">Projeto acadêmico • Desenvolvimento de APIs</div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
